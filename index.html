@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Auto-Shooter Arena — Top-Down Dungeon</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="hud-panel">
+      <div class="card brand">
+        <span class="badge">TOP-DOWN ARENA</span>
+        <h1>Auto-Shooter <span>Arena</span></h1>
+        <p class="sub">Move to dodge enemy fire · Stop moving to auto-fire energy bolts!</p>
+      </div>
+
+      <div class="card stats">
+        <div class="hp-row">
+          <span class="lbl">HEALTH</span>
+          <strong id="hpText">100 / 100</strong>
+        </div>
+        <div class="hp-track"><div class="hp-fill" id="hpFill" style="width:100%"></div></div>
+
+        <div class="stat-pair">
+          <div><span class="lbl">ROOM</span><strong id="roomText">1 / 20</strong></div>
+          <div><span class="lbl">SCORE</span><strong id="scoreText">0</strong></div>
+          <div><span class="lbl">BEST</span><strong id="bestText">0</strong></div>
+        </div>
+      </div>
+
+      <div class="card room-card">
+        <span class="lbl" id="roomName">1. Stone Courtyard</span>
+        <p id="roomSub">Move to dodge · Stop to auto-fire</p>
+        <div class="upgrades-chips" id="upgradesChips"></div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="restartBtn">Restart</button>
+        <button type="button" class="btn btn-icon" id="soundBtn" title="Toggle sound">🔊</button>
+      </div>
+    </aside>
+
+    <main class="arena-wrap">
+      <div class="boss-bar" id="bossBar" hidden>
+        <span id="bossName">OBSIDIAN WARDEN</span>
+        <div class="boss-track"><div class="boss-fill" id="bossFill"></div></div>
+      </div>
+
+      <div class="arena-frame">
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Upgrade Choice Overlay -->
+        <div class="overlay" id="upgradeOverlay" hidden>
+          <div class="modal modal-wide">
+            <span class="badge badge-cyan">ROOM CLEARED!</span>
+            <h2>Choose an Upgrade</h2>
+            <div class="upgrade-cards" id="upgradeCards"></div>
+          </div>
+        </div>
+
+        <!-- Result Overlay -->
+        <div class="overlay" id="resultOverlay" hidden>
+          <div class="modal">
+            <span class="badge" id="resultBadge">VICTORY</span>
+            <h2 id="resultTitle">Sanctum Conquered!</h2>
+            <div class="result-stats">
+              <div><span>Score</span><strong id="resScore">0</strong></div>
+              <div><span>Rooms</span><strong id="resRooms">5 / 5</strong></div>
+              <div><span>Defeated</span><strong id="resKills">0</strong></div>
+            </div>
+            <button type="button" class="btn btn-primary" id="playAgainBtn">Play Again</button>
+          </div>
+        </div>
+      </div>
+      <p class="tip">WASD / Arrows or Drag anywhere to move · Stand still to auto-fire</p>
+    </main>
+  </div>
+
+  <!-- Integrates PlatformGameSDK directly in js/app.js -->
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
